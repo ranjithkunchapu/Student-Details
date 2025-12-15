@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Course Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            margin: 0;
+            padding: 20px;
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            color: #333;
+            width: 280px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1d2671;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #0f174e;
+        }
+
+        .display {
+            margin: 30px auto;
+            max-width: 700px;
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f2f2f2;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎓 Student Course Management System</h1>
+
+<div class="container">
+
+    <!-- Student Section -->
+    <div class="card">
+        <h2>Add Student</h2>
+        <input type="text" id="studentName" placeholder="Student Name">
+        <input type="number" id="studentAge" placeholder="Age">
+        <button onclick="addStudent()">Add Student</button>
+    </div>
+
+    <!-- Course Section -->
+    <div class="card">
+        <h2>Add Course</h2>
+        <input type="text" id="courseName" placeholder="Course Name">
+        <button onclick="addCourse()">Add Course</button>
+    </div>
+
+    <!-- Enrollment Section -->
+    <div class="card">
+        <h2>Enroll Student</h2>
+        <select id="studentSelect">
+            <option value="">Select Student</option>
+        </select>
+        <select id="courseSelect">
+            <option value="">Select Course</option>
+        </select>
+        <button onclick="enrollStudent()">Enroll</button>
+    </div>
+
+</div>
+
+<!-- Display Enrollments -->
+<div class="display">
+    <h2>📋 Enrollment Details</h2>
+    <ul id="enrollmentList"></ul>
+</div>
+
+<footer>
+    © 2025 Student Course Management System | HTML • CSS • JavaScript
+</footer>
+
+<script>
+    let students = [];
+    let courses = [];
+    let enrollments = [];
+
+    function addStudent() {
+        let name = document.getElementById("studentName").value.trim();
+        let age = document.getElementById("studentAge").value.trim();
+
+        if (name === "" || age === "") {
+            alert("Please enter student name and age");
+            return;
+        }
+
+        students.push(name);
+        updateStudentDropdown();
+
+        document.getElementById("studentName").value = "";
+        document.getElementById("studentAge").value = "";
+    }
+
+    function addCourse() {
+        let course = document.getElementById("courseName").value.trim();
+
+        if (course === "") {
+            alert("Please enter course name");
+            return;
+        }
+
+        courses.push(course);
+        updateCourseDropdown();
+
+        document.getElementById("courseName").value = "";
+    }
+
+    function updateStudentDropdown() {
+        let select = document.getElementById("studentSelect");
+        select.innerHTML = "<option value=''>Select Student</option>";
+
+        students.forEach(student => {
+            let option = document.createElement("option");
+            option.value = student;
+            option.text = student;
+            select.appendChild(option);
+        });
+    }
+
+    function updateCourseDropdown() {
+        let select = document.getElementById("courseSelect");
+        select.innerHTML = "<option value=''>Select Course</option>";
+
+        courses.forEach(course => {
+            let option = document.createElement("option");
+            option.value = course;
+            option.text = course;
+            select.appendChild(option);
+        });
+    }
+
+    function enrollStudent() {
+        let student = document.getElementById("studentSelect").value;
+        let course = document.getElementById("courseSelect").value;
+
+        if (student === "" || course === "") {
+            alert("Please select both student and course");
+            return;
+        }
+
+        let record = student + " is enrolled in " + course;
+        enrollments.push(record);
+        displayEnrollments();
+    }
+
+    function displayEnrollments() {
+        let list = document.getElementById("enrollmentList");
+        list.innerHTML = "";
+
+        enrollments.forEach(enroll => {
+            let li = document.createElement("li");
+            li.innerText = enroll;
+            list.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>
